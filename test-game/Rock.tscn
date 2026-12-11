@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://brnk730fxys5n"]
+
+[ext_resource type="Texture2D" uid="uid://u2xq0jurgjer" path="res://Assets/Textures/dark_rock_rough_4k.jpg" id="1_55vvm"]
+[ext_resource type="Script" uid="uid://buv832cen81tr" path="res://rock.gd" id="2_ru2eq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2ljgr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txei7"]
+albedo_color = Color(0.49002558, 0.49002558, 0.49002558, 1)
+albedo_texture = ExtResource("1_55vvm")
+
+[sub_resource type="SphereMesh" id="SphereMesh_8pjdi"]
+
+[node name="Rock" type="StaticBody3D" unique_id=652044368]
+script = ExtResource("2_ru2eq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=462843045]
+shape = SubResource("SphereShape3D_2ljgr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1780670949]
+material_overlay = SubResource("StandardMaterial3D_txei7")
+mesh = SubResource("SphereMesh_8pjdi")

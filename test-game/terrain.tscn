@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://4ue0vqskcs0j"]
+
+[ext_resource type="Script" uid="uid://b2scd6kmjnc0t" path="res://terrain.gd" id="1_206su"]
+[ext_resource type="Script" uid="uid://cafbkptgxsi5p" path="res://player.gd" id="2_0u6kl"]
+[ext_resource type="Script" uid="uid://dyi2gdkfkyofm" path="res://spawner.gd" id="3_avahw"]
+[ext_resource type="PackedScene" uid="uid://bnrth0pnkohow" path="res://Tree.tscn" id="4_n7k1k"]
+[ext_resource type="PackedScene" uid="uid://brnk730fxys5n" path="res://Rock.tscn" id="5_3shck"]
+[ext_resource type="PackedScene" uid="uid://cico1r03etkbi" path="res://Wolf.tscn" id="5_e1kr5"]
+[ext_resource type="Script" uid="uid://ctidxsgw27m0u" path="res://hud.gd" id="5_iqhxt"]
+[ext_resource type="PackedScene" uid="uid://df4txcn7ejdtr" path="res://campfire.tscn" id="8_h2lqh"]
+[ext_resource type="FontFile" uid="uid://b23mgo1co4lvx" path="res://Assets/cloister_black/CloisterBlack.ttf" id="9_hl62s"]
+[ext_resource type="Script" uid="uid://c6dwc7f8c0e6r" path="res://pause_menu.gd" id="9_xo2vs"]
+
+[sub_resource type="Environment" id="Environment_206su"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_206su"]
+sky_top_color = Color(0.35935688, 0.4543516, 0.5921711, 1)
+
+[sub_resource type="Sky" id="Sky_aht86"]
+sky_material = SubResource("ProceduralSkyMaterial_206su")
+
+[sub_resource type="Environment" id="Environment_y7o2t"]
+sky = SubResource("Sky_aht86")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ljgr"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2ljgr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ljgr"]
+
+[node name="Node3D" type="Node3D" unique_id=1173442786]
+metadata/_edit_group_ = true
+
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=1425792895]
+script = ExtResource("1_206su")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1104454949]
+transform = Transform3D(1, 0, 0, 0, 0.6606431, 0.7507001, 0, -0.7507001, 0.6606431, 0, 3.4168458, 0.86335206)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=976609285]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.49999997, 0, -0.49999997, 0.8660253, 0, 80, 120)
+environment = SubResource("Environment_206su")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=565687219]
+environment = SubResource("Environment_y7o2t")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=965635190]
+script = ExtResource("2_0u6kl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1112157427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_2ljgr")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1591913056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=589295871]
+current = true
+
+[node name="InteractRay" type="RayCast3D" parent="Player/Head" unique_id=1280109907]
+target_position = Vector3(0, -4, 0)
+
+[node name="WorldSpawner" type="Node3D" parent="." unique_id=1814480389]
+script = ExtResource("3_avahw")
+tree_scene = ExtResource("4_n7k1k")
+rock_scene = ExtResource("5_3shck")
+wolf_scene = ExtResource("5_e1kr5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1613433980]
+script = ExtResource("5_iqhxt")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1117762906]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer" unique_id=2001224159]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=923149967]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="WoodLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=105889925]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="StoneLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=2119503846]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="GoldLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=203097633]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="WeaponLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=404275237]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Campfire" parent="." unique_id=477847732 instance=ExtResource("8_h2lqh")]
+
+[node name="CrosshairUI" type="CanvasLayer" parent="." unique_id=252012036]
+
+[node name="CenterContainer" type="CenterContainer" parent="CrosshairUI" unique_id=1652896075]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CrosshairUI/CenterContainer" unique_id=1756549089]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1255682989]
+process_mode = 3
+visible = false
+script = ExtResource("9_xo2vs")
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=93615067]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/ColorRect" unique_id=2138073421]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu/ColorRect/VBoxContainer" unique_id=975552567]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_hl62s")
+theme_override_font_sizes/font_size = 64
+text = "PAUSED"
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/ColorRect/VBoxContainer" unique_id=342974606]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_hl62s")
+theme_override_font_sizes/font_size = 40
+text = "Resume"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/ColorRect/VBoxContainer" unique_id=2013572832]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_hl62s")
+theme_override_font_sizes/font_size = 32
+text = "Quit to Desktop"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1174851897]
+physics_material_override = SubResource("PhysicsMaterial_2ljgr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2023971179]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+shape = SubResource("BoxShape3D_2ljgr")
