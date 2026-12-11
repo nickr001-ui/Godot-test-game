@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cico1r03etkbi"]
+
+[ext_resource type="Script" uid="uid://bwkpx75sgooas" path="res://wolf.gd" id="1_6m6ci"]
+[ext_resource type="PackedScene" uid="uid://oajw1j8u0n6l" path="res://Assets/LowPolyWolf.fbx" id="2_55onw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ljgr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ex8f"]
+albedo_color = Color(0.4045111, 0.40451118, 0.40451103, 1)
+
+[node name="Wolf" type="CharacterBody3D" unique_id=1428353710]
+script = ExtResource("1_6m6ci")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1118004624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("CapsuleShape3D_2ljgr")
+
+[node name="LowPolyWolf" parent="CollisionShape3D" unique_id=807943864 instance=ExtResource("2_55onw")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.65, 0)
+
+[node name="Light" parent="CollisionShape3D/LowPolyWolf" index="0" unique_id=358452755]
+visible = false
+
+[node name="Camera" parent="CollisionShape3D/LowPolyWolf" index="1" unique_id=523688280]
+visible = false
+
+[node name="Cube_002" parent="CollisionShape3D/LowPolyWolf" index="2" unique_id=1480572911]
+transform = Transform3D(-8.304487, 7.2600125e-07, 3.1734523e-14, 0, -3.6300062e-07, 8.304486, 7.260013e-07, 8.304486, 3.6300062e-07, 7.427736e-17, 0.33451548, 0.25325024)
+material_override = SubResource("StandardMaterial3D_3ex8f")
+
+[editable path="CollisionShape3D/LowPolyWolf"]

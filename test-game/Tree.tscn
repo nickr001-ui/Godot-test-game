@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bnrth0pnkohow"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2ljgr"]
+top_radius = 0.2
+bottom_radius = 0.3
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aht86"]
+albedo_color = Color(0, 0.50980395, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y7o2t"]
+material = SubResource("StandardMaterial3D_aht86")
+top_radius = 0.0
+bottom_radius = 2.0
+height = 5.4492188
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2ljgr"]
+height = 5.682129
+radius = 0.4
+
+[node name="Tree" type="Node3D" unique_id=1189610699]
+
+[node name="Trunk" type="MeshInstance3D" parent="." unique_id=1543576520]
+transform = Transform3D(0.99965733, 0, 0.02617695, 0, 1, 0, -0.02617695, 0, 0.99965733, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2ljgr")
+
+[node name="Leaves" type="MeshInstance3D" parent="Trunk" unique_id=328052321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2753906, 0)
+mesh = SubResource("CylinderMesh_y7o2t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=858082839]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1340854785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9909859, 0)
+shape = SubResource("CylinderShape3D_2ljgr")
